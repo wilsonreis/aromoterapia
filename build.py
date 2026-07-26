@@ -7,8 +7,11 @@ Uso:
 from __future__ import annotations
 
 import datetime as dt
+import functools
+import http.server
 import os
 import shutil
+import sys
 from pathlib import Path
 
 import frontmatter
@@ -155,5 +158,24 @@ def main() -> None:
     print(f"Build concluído: {len(urls_geradas)} páginas geradas em {SAIDA}")
 
 
-if __name__ == "__main__":
+def servir(porta: int = 8000) -> None:
+    """Builda e serve dist/ em http://localhost:<porta>/ — sempre com a raiz
+    correta (evita o erro comum de esquecer o `cd dist` ou abrir o arquivo
+    direto no navegador, que quebra os caminhos /static/... e /blog/...)."""
     main()
+    if BASE_PATH:
+        print(
+            f"Aviso: BASE_PATH='{BASE_PATH}' está definido — os links do site "
+            f"esperam ficar em http://localhost:{porta}{BASE_PATH}/, não na raiz. "
+            f"Para prévia local, rode sem BASE_PATH definido."
+        )
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(SAIDA))
+    print(f"Servindo em http://localhost:{porta}/index.html (Ctrl+C para parar)")
+    http.server.ThreadingHTTPServer(("", porta), handler).serve_forever()
+
+
+if __name__ == "__main__":
+    if "--serve" in sys.argv:
+        servir()
+    else:
+        main()

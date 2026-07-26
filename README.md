@@ -14,16 +14,20 @@ Python (Jinja2, só como gerador estático — não roda em produção) + HTML5 
 
 ```powershell
 uv sync
-uv run python build.py
+uv run python build.py --serve
 ```
 
-Isso gera o site completo em `dist/`. Para visualizar, sirva a pasta por HTTP (os links internos são absolutos a partir da raiz e não funcionam abrindo o arquivo direto):
+Isso builda o site e já sobe um servidor local em http://localhost:8000/index.html — abra esse link no navegador.
+
+**Não abra `dist/index.html` clicando duas vezes** (nem sirva a partir da pasta raiz do projeto): os links internos (`/static/...`, `/blog/...`) são absolutos a partir da raiz do site e só resolvem certo quando `dist/` é a raiz servida por HTTP — por isso o `--serve` existe, ele já cuida disso sozinho. Se preferir os passos manuais:
 
 ```powershell
+uv run python build.py
 cd dist
 uv run python -m http.server 8000
-# abra http://localhost:8000/index.html
 ```
+
+Se a página abrir sem nenhum CSS, o motivo quase sempre é um desses dois: abriu o arquivo direto (`file://`) em vez de por `http://localhost:8000`, ou rodou o build com a variável `BASE_PATH` ainda definida de uma sessão anterior (ver seção Deploy abaixo) — nesse caso rode `Remove-Item Env:BASE_PATH` e builde de novo.
 
 ## Estrutura
 
@@ -44,6 +48,7 @@ O site publicado vem da branch `gh-pages` (histórico próprio, contém só o co
 ```powershell
 $env:BASE_PATH = "/aromoterapia"
 uv run python build.py
+Remove-Item Env:BASE_PATH   # importante: sem isso, os próximos builds da sessão saem com o prefixo errado
 ```
 
 Detalhes completos do fluxo de deploy estão no `CLAUDE.md`.

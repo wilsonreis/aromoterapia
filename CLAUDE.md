@@ -17,12 +17,15 @@ uv run python build.py       # renders templates/ + content/blog/*.md into dist/
 
 There is no lint, format, or test suite configured in this project.
 
-To preview `dist/` locally, it **must** be served over HTTP — internal links are root-relative (`/static/...`, `/blog/...`) and will not resolve correctly via `file://`:
+`dist/` **must** be served over HTTP to preview — internal links are root-relative (`/static/...`, `/blog/...`) and will not resolve via `file://`, and won't resolve correctly either if the server root isn't `dist/` itself (e.g. serving from the repo root and browsing to `/dist/index.html` breaks every `/static/...` link). Use the built-in serve mode, which always gets this right:
 
 ```powershell
-cd dist
-uv run python -m http.server 8000   # then open http://localhost:8000/index.html
+uv run python build.py --serve   # builds, then serves dist/ at http://localhost:8000/index.html
 ```
+
+Equivalent manual steps, if needed: `uv run python build.py` then `cd dist && uv run python -m http.server 8000`.
+
+The most common "site loads with no CSS" report is a leftover `$env:BASE_PATH` from a previous deploy build in the same PowerShell session (see below) — `--serve` prints a warning when `BASE_PATH` is set, since in that case the site expects to be served from `/aromoterapia/...`, not from the root.
 
 ### Deploying to GitHub Pages
 
@@ -34,6 +37,7 @@ Because the live site is a GitHub Pages *project* site (`wilsonreis.github.io/ar
 $env:BASE_PATH = "/aromoterapia"
 uv run python build.py
 # then commit dist/ contents as the root of the gh-pages branch and force-push
+Remove-Item Env:BASE_PATH   # unset immediately — PowerShell env vars persist for the rest of the session
 ```
 
 Omit `BASE_PATH` (default `""`) for local preview or if the site ever moves to a custom domain / bare `*.github.io` root.
