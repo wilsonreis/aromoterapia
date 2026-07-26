@@ -1,0 +1,300 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+<!-- ============================== HERO ================================ -->
+<section class="hero" id="inicio">
+  <div class="hero__interno">
+    <div class="hero__conteudo">
+      <div class="hero__texto">
+        <p class="hero__saudacao">Aromaterapia</p>
+        <h1 class="hero__nome">Débora Araújo dos Reis</h1>
+        <p class="hero__cargo">Equilíbrio para o corpo e a mente, com o poder dos óleos essenciais</p>
+        <p class="hero__bio">
+          Atendimento individual e personalizado, pensado para o seu momento de vida —
+          presencial ou online. Um espaço de escuta, cuidado e recomeço.
+        </p>
+        <div class="hero__acoes">
+          <a class="botao botao--whatsapp botao--bloco" href="{{ site.whatsapp_link }}" target="_blank" rel="noopener">Agendar no WhatsApp</a>
+          <a class="botao botao--secundario botao--bloco" href="#servicos">Conhecer os serviços</a>
+        </div>
+      </div>
+      <div class="hero__retrato">
+        <div class="hero__moldura">
+          <img class="hero__avatar" src="{{ base }}/static/img/debora-avatar.jpg" alt="Retrato de Débora Araújo dos Reis sorrindo ao ar livre" width="320" height="320">
+        </div>
+        <span class="hero__selo">🌿 Aromaterapeuta</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== SOBRE ================================ -->
+<section class="secao" id="sobre">
+  <div class="secao__interno">
+    <p class="secao__rotulo">Sobre</p>
+    <h2 class="secao__titulo">Uma escuta atenta, antes de qualquer óleo essencial</h2>
+    <div class="sobre__grade">
+      <div class="sobre__texto">
+        <p>
+          Meu nome é Débora Araújo dos Reis. Acredito que o cuidado com o corpo começa por
+          um momento de pausa — e é esse momento que busco oferecer em cada atendimento.
+          A aromaterapia entrou na minha vida como uma forma de reconectar sensações,
+          memórias e bem-estar, e hoje é o que me move a acompanhar cada pessoa de forma
+          única.
+        </p>
+        <p>
+          Cada consulta começa com uma conversa: entender sua rotina, suas queixas e o que
+          você busca — para só então pensar nos óleos e blends mais adequados ao seu
+          momento. Não existe fórmula pronta; existe cuidado sob medida.
+        </p>
+      </div>
+      <ul class="sobre__chips" aria-label="Como trabalho">
+        <li>Atendimento humanizado</li>
+        <li>Blends personalizados</li>
+        <li>Presencial e online</li>
+        <li>Acompanhamento contínuo</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ========================== AROMATERAPIA ============================== -->
+<section class="secao secao--alt" id="aromaterapia">
+  <div class="secao__interno">
+    <p class="secao__rotulo">Aromaterapia</p>
+    <h2 class="secao__titulo">O que é e como pode ajudar no seu dia a dia</h2>
+    <p class="secao__intro">
+      A aromaterapia é uma prática integrativa que usa óleos essenciais extraídos de
+      plantas para apoiar o equilíbrio físico e emocional. Em conjunto com sua rotina e,
+      quando necessário, com outros acompanhamentos de saúde, ela pode ajudar com:
+    </p>
+
+    <div class="grade-beneficios">
+      <div class="card-beneficio">
+        <span class="card-beneficio__icone" aria-hidden="true">🌙</span>
+        <h3>Qualidade do sono</h3>
+        <p>Blends pensados para relaxar antes de dormir e melhorar a rotina noturna.</p>
+      </div>
+      <div class="card-beneficio">
+        <span class="card-beneficio__icone" aria-hidden="true">🍃</span>
+        <h3>Alívio do estresse</h3>
+        <p>Aromas que ajudam a desacelerar em meio a uma rotina intensa.</p>
+      </div>
+      <div class="card-beneficio">
+        <span class="card-beneficio__icone" aria-hidden="true">💛</span>
+        <h3>Equilíbrio emocional</h3>
+        <p>Apoio complementar em momentos de ansiedade, cansaço ou transição de vida.</p>
+      </div>
+      <div class="card-beneficio">
+        <span class="card-beneficio__icone" aria-hidden="true">✨</span>
+        <h3>Bem-estar físico</h3>
+        <p>Sinergias voltadas para conforto, disposição e sensação geral de cuidado.</p>
+      </div>
+    </div>
+
+    <div class="aviso">
+      <span class="aviso__icone" aria-hidden="true">ℹ️</span>
+      <span>A aromaterapia é uma prática integrativa e complementar. Não substitui diagnóstico, tratamento médico ou psicológico.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= SERVIÇOS =============================== -->
+<section class="secao" id="servicos">
+  <div class="secao__interno">
+    <p class="secao__rotulo">Serviços</p>
+    <h2 class="secao__titulo">Modalidades de atendimento</h2>
+    <p class="secao__intro">
+      Cada atendimento é pensado a partir da sua história — os formatos abaixo são o ponto
+      de partida da nossa conversa.
+    </p>
+
+    <div class="grade-servicos">
+      <article class="card-servico">
+        <span class="card-servico__icone" aria-hidden="true">🕊️</span>
+        <h3>Consulta individual</h3>
+        <p>
+          Anamnese completa do seu histórico físico e emocional, presencial ou online, para
+          entender o que você busca antes de qualquer indicação.
+        </p>
+        <div class="card-servico__rodape">
+          <span class="badge">Presencial</span>
+          <span class="badge">Online</span>
+        </div>
+      </article>
+
+      <article class="card-servico card-servico--destaque">
+        <span class="card-servico__icone" aria-hidden="true">🌸</span>
+        <h3>Blend personalizado</h3>
+        <p>
+          Desenvolvimento de uma sinergia de óleos essenciais única, criada especificamente
+          para a sua necessidade do momento.
+        </p>
+        <div class="card-servico__rodape">
+          <span class="badge">Sob medida</span>
+        </div>
+      </article>
+
+      <article class="card-servico">
+        <span class="card-servico__icone" aria-hidden="true">🤝</span>
+        <h3>Acompanhamento contínuo</h3>
+        <p>
+          Sessões de retorno para ajustar blends e acompanhar sua evolução ao longo do
+          tempo, no ritmo que fizer sentido para você.
+        </p>
+        <div class="card-servico__rodape">
+          <span class="badge">Recorrente</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =========================== DEPOIMENTOS ============================== -->
+<section class="secao secao--alt" id="depoimentos">
+  <div class="secao__interno">
+    <p class="secao__rotulo">Depoimentos</p>
+    <h2 class="secao__titulo">Quem já vivenciou o atendimento</h2>
+
+    <!--
+      ATENÇÃO: os três cartões abaixo são EXEMPLOS DE LAYOUT, não depoimentos reais.
+      Substituir pelo texto e nome verdadeiros de pacientes, com autorização deles,
+      antes de publicar o site. Ver checklist de lançamento na proposta.
+    -->
+    <div class="grade-depoimentos">
+      <article class="card-depoimento">
+        <span class="card-depoimento__aspas" aria-hidden="true">“</span>
+        <p class="card-depoimento__texto">Espaço reservado para o relato de um paciente sobre a experiência de atendimento — substituir por um depoimento real antes da publicação.</p>
+        <div class="card-depoimento__autor">
+          <span class="card-depoimento__inicial">·</span>
+          <div>
+            <p class="card-depoimento__nome">Nome do paciente (exemplo)</p>
+            <p class="card-depoimento__detalhe">Consulta individual</p>
+          </div>
+        </div>
+      </article>
+      <article class="card-depoimento">
+        <span class="card-depoimento__aspas" aria-hidden="true">“</span>
+        <p class="card-depoimento__texto">Espaço reservado para o relato de um paciente sobre a experiência de atendimento — substituir por um depoimento real antes da publicação.</p>
+        <div class="card-depoimento__autor">
+          <span class="card-depoimento__inicial">·</span>
+          <div>
+            <p class="card-depoimento__nome">Nome do paciente (exemplo)</p>
+            <p class="card-depoimento__detalhe">Blend personalizado</p>
+          </div>
+        </div>
+      </article>
+      <article class="card-depoimento">
+        <span class="card-depoimento__aspas" aria-hidden="true">“</span>
+        <p class="card-depoimento__texto">Espaço reservado para o relato de um paciente sobre a experiência de atendimento — substituir por um depoimento real antes da publicação.</p>
+        <div class="card-depoimento__autor">
+          <span class="card-depoimento__inicial">·</span>
+          <div>
+            <p class="card-depoimento__nome">Nome do paciente (exemplo)</p>
+            <p class="card-depoimento__detalhe">Acompanhamento contínuo</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== FAQ =================================== -->
+<section class="secao" id="faq">
+  <div class="secao__interno">
+    <p class="secao__rotulo">Dúvidas frequentes</p>
+    <h2 class="secao__titulo">Perguntas frequentes</h2>
+
+    <div class="faq__lista">
+      <div class="faq__item" data-aberto="false">
+        <button class="faq__pergunta" aria-expanded="false" aria-controls="faq-1">
+          Como funciona uma consulta de aromaterapia?
+          <span class="faq__icone" aria-hidden="true">+</span>
+        </button>
+        <div class="faq__resposta" id="faq-1">
+          <div class="faq__resposta-interno">
+            <p>Começamos com uma conversa sobre sua rotina, histórico e o que você busca. A partir daí, indicamos óleos essenciais e blends personalizados para o seu momento.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq__item" data-aberto="false">
+        <button class="faq__pergunta" aria-expanded="false" aria-controls="faq-2">
+          A aromaterapia substitui tratamento médico ou psicológico?
+          <span class="faq__icone" aria-hidden="true">+</span>
+        </button>
+        <div class="faq__resposta" id="faq-2">
+          <div class="faq__resposta-interno">
+            <p>Não. A aromaterapia é uma prática complementar — ela pode apoiar seu bem-estar, mas não substitui diagnóstico, tratamento médico ou acompanhamento psicológico.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq__item" data-aberto="false">
+        <button class="faq__pergunta" aria-expanded="false" aria-controls="faq-3">
+          O atendimento é presencial, online, ou os dois?
+          <span class="faq__icone" aria-hidden="true">+</span>
+        </button>
+        <div class="faq__resposta" id="faq-3">
+          <div class="faq__resposta-interno">
+            <p>Ofereço as duas modalidades. Você escolhe a que for mais conveniente para a sua rotina.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq__item" data-aberto="false">
+        <button class="faq__pergunta" aria-expanded="false" aria-controls="faq-4">
+          Preciso de indicação médica para agendar?
+          <span class="faq__icone" aria-hidden="true">+</span>
+        </button>
+        <div class="faq__resposta" id="faq-4">
+          <div class="faq__resposta-interno">
+            <p>Não é necessário. Qualquer pessoa pode agendar uma consulta para conhecer a aromaterapia.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq__item" data-aberto="false">
+        <button class="faq__pergunta" aria-expanded="false" aria-controls="faq-5">
+          Como agendo minha consulta?
+          <span class="faq__icone" aria-hidden="true">+</span>
+        </button>
+        <div class="faq__resposta" id="faq-5">
+          <div class="faq__resposta-interno">
+            <p>Pelo WhatsApp — é só clicar em "Agendar no WhatsApp" em qualquer parte do site.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== CONTATO =============================== -->
+<section class="secao secao--alt" id="contato">
+  <div class="secao__interno secao__interno--estreito">
+    <p class="secao__rotulo">Contato</p>
+    <h2 class="secao__titulo">Vamos conversar</h2>
+    <p class="secao__intro">
+      Tire suas dúvidas ou agende sua primeira consulta — respondo pessoalmente.
+    </p>
+    <div class="contato__card">
+      <span class="contato__icone" aria-hidden="true">💬</span>
+      <div>
+        <p class="contato__rotulo">WhatsApp</p>
+        <a class="contato__link" href="{{ site.whatsapp_link }}" target="_blank" rel="noopener">{{ site.whatsapp_exibicao }}</a>
+      </div>
+      <div class="contato__acoes">
+        <a class="botao botao--whatsapp" href="{{ site.whatsapp_link }}" target="_blank" rel="noopener">Agendar no WhatsApp</a>
+        <button class="botao botao--secundario" type="button" id="btnCopiarEmail" data-email="{{ site.email }}">
+          <span id="btnCopiarEmailTexto">Copiar e-mail</span>
+        </button>
+      </div>
+    </div>
+    <p class="contato__dica">
+      Prefere e-mail? Escreva para <a class="contato__link" style="font-size:.95rem" href="mailto:{{ site.email }}">{{ site.email }}</a>.
+    </p>
+  </div>
+</section>
+
+{% endblock %}
